@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Delta Bee Books</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#07111f;
+    color:white;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    width:100%;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(7,17,31,0.9);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:21px;
+    font-weight:bold;
+}
+
+/* LOGO IMAGE */
+
+.logo-box{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    overflow:hidden;
+    background:#10243a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.logo-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.header-text{
+    color:#8fa4ba;
+    font-size:14px;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+    padding:85px 7% 55px;
+
+    background:
+    radial-gradient(
+        circle at 10% 10%,
+        #12375c,
+        transparent 35%
+    ),
+
+    radial-gradient(
+        circle at 90% 20%,
+        #12413e,
+        transparent 30%
+    );
+}
+
+.badge{
+    display:inline-block;
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    color:#5eead4;
+
+    background:rgba(94,234,212,.08);
+
+    border:1px solid rgba(94,234,212,.25);
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(45px,7vw,80px);
+
+    line-height:1;
+
+    letter-spacing:-3px;
+}
+
+.hero h1 span{
+    color:#5eead4;
+}
+
+.hero p{
+    max-width:650px;
+
+    margin-top:22px;
+
+    color:#9db0c5;
+
+    line-height:1.7;
+
+    font-size:17px;
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-area{
+    padding:20px 7%;
+
+    background:#081523;
+}
+
+.search{
+    width:100%;
+
+    max-width:700px;
+
+    padding:15px 18px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:14px;
+
+    background:#0d1d2e;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    color:white;
+
+    font-size:15px;
+}
+
+.search::placeholder{
+    color:#72869c;
+}
+
+.search:focus{
+    border-color:#5eead4;
+}
+
+
+/* ================= BOOK SECTION ================= */
+
+.books-section{
+    padding:45px 7% 80px;
+}
+
+.section-title{
+    margin-bottom:25px;
+}
+
+.section-title h2{
+    font-size:29px;
+}
+
+.section-title p{
+    color:#8195aa;
+
+    margin-top:7px;
+
+    font-size:14px;
+}
+
+
+/* ================= BOOK GRID ================= */
+
+.book-grid{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+}
+
+
+/* ================= BOOK CARD ================= */
+
+.book-card{
+    background:
+    linear-gradient(
+        145deg,
+        #10243a,
+        #0b1828
+    );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:18px;
+
+    transition:.3s;
+}
+
+.book-card:hover{
+    transform:translateY(-7px);
+
+    border-color:rgba(94,234,212,.35);
+
+    box-shadow:
+    0 20px 45px rgba(0,0,0,.3);
+}
+
+
+/* ================= SMALL BOOK COVER ================= */
+
+.book-cover{
+    height:80px;
+
+    border-radius:13px;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:15px;
+
+    margin-bottom:16px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(94,234,212,.2),
+        rgba(96,165,250,.15)
+    ),
+    #13283d;
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.book-cover:before{
+    content:"";
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    border-radius:50%;
+
+    background:rgba(94,234,212,.1);
+
+    right:-30px;
+
+    top:-35px;
+}
+
+.book-cover h3{
+    position:relative;
+
+    z-index:2;
+
+    font-size:18px;
+}
+
+
+/* ================= BOOK INFO ================= */
+
+.book-info h3{
+    font-size:18px;
+}
+
+.category{
+    color:#8195aa;
+
+    font-size:13px;
+
+    margin-top:6px;
+}
+
+
+/* ================= BUTTON ================= */
+
+.open-btn{
+    display:block;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    margin-top:17px;
+
+    padding:13px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #5eead4,
+        #60a5fa
+    );
+
+    color:#06121d;
+
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+.open-btn:hover{
+    transform:scale(1.02);
+
+    filter:brightness(1.1);
+}
+
+
+/* ================= NO BOOK ================= */
+
+.no-books{
+    display:none;
+
+    text-align:center;
+
+    color:#8195aa;
+
+    padding:50px;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    border-top:
+    1px solid rgba(255,255,255,.08);
+
+    text-align:center;
+
+    padding:28px;
+
+    color:#65798e;
+
+    font-size:13px;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+    .book-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    header{
+        padding:15px 5%;
+    }
+
+    .header-text{
+        display:none;
+    }
+
+    .hero{
+        padding:65px 5% 45px;
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    .search-area{
+        padding:18px 5%;
+    }
+
+    .books-section{
+        padding:35px 5% 60px;
+    }
+
+    .book-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+
+        <!--
+        ==========================================
+        CHANGE YOUR LOGO HERE
+        ==========================================
+
+        logoURL ke andar apni logo image ka link
+        paste karo.
+
+        Example:
+        https://i.imgur.com/xxxx.png
+
+        ==========================================
+        -->
+
+        <div class="logo-box">
+
+            <img
+                id="websiteLogo"
+                src=""
+                alt="Delta Bee Books Logo"
+            >
+
+        </div>
+
+
+        Delta Bee Books
+
+    </div>
+
+
+    <div class="header-text">
+        Digital Book Library
+    </div>
+
+</header>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="badge">
+        ✦ DIGITAL BOOK LIBRARY
+    </div>
+
+
+    <h1>
+        Read. Learn.<br>
+        <span>Grow.</span>
+    </h1>
+
+
+    <p>
+        Welcome to Delta Bee Books — your simple and
+        professional digital library. Find your favourite
+        books and open them instantly.
+    </p>
+
+</section>
+
+
+
+<!-- ================= SEARCH ================= -->
+
+<div class="search-area">
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="🔎 Search books..."
+    >
+
+</div>
+
+
+
+<!-- ================= BOOKS ================= -->
+
+<section class="books-section">
+
+    <div class="section-title">
+
+        <h2>
+            📚 Book Collection
+        </h2>
+
+        <p>
+            Select a book to open it.
+        </p>
+
+    </div>
+
+
+    <div
+        class="book-grid"
+        id="bookGrid">
+    </div>
+
+
+    <div
+        class="no-books"
+        id="noBooks">
+
+        No books found 😔
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 Delta Bee Books • All Rights Reserved
+
+</footer>
+
+
+
+<script>
+
+
+/*
+========================================================
+                ⚙️ WEBSITE SETTINGS
+========================================================
+*/
+
+
+/*
+--------------------------------------------------------
+                    WEBSITE LOGO
+--------------------------------------------------------
+
+Yahan apni logo IMAGE ka direct link paste karo.
+
+Example:
+
+const logoURL =
+"https://i.ibb.co/kVHqnJ7k/IMG-20260804-162742-710.jpg";
+
+--------------------------------------------------------
+*/
+
+const logoURL = "https://i.ibb.co/kVHqnJ7k/IMG-20260804-162742-710.jpg";
+
+
+/*
+========================================================
+                    📚 YOUR BOOKS
+========================================================
+
+Har book ke liye:
+
+title    → Book ka naam
+category → Subject/category
+link     → Book/PDF/website ka link
+
+--------------------------------------------------------
+*/
+
+
+const books = [
+
+    {
+        title: "Science Class 10",
+        category: "Science",
+        link: "https://arolinks.com/DBg"
+    },
+
+
+    {
+        title: "Mathematics Class 10",
+        category: "Mathematics",
+        link: "https://arolinks.com/70cQzN"
+    },
+    
+    {
+        title: "RS Agarwaal Class 10",
+        category: "Mathematics",
+        link: "https://arolinks.com/abg2w"
+    },
+
+
+    {
+        title: "English Class 10",
+        category: "English",
+        link: "https://arolinks.com/kb4P"
+    },
+
+
+    {
+        title: "Social Science",
+        category: "Social Science",
+        link: "https://arolinks.com/MOtO"
+    }
+
+];
+
+
+
+/*
+========================================================
+                 DO NOT EDIT BELOW
+========================================================
+*/
+
+
+/* SET LOGO */
+
+document.getElementById("websiteLogo").src = logoURL;
+
+
+
+/* ELEMENTS */
+
+const bookGrid =
+document.getElementById("bookGrid");
+
+const search =
+document.getElementById("search");
+
+const noBooks =
+document.getElementById("noBooks");
+
+
+
+/* SHOW BOOKS */
+
+function showBooks(searchText = ""){
+
+
+    bookGrid.innerHTML = "";
+
+
+    let filteredBooks =
+    books.filter(function(book){
+
+        return (
+
+            book.title
+            .toLowerCase()
+            .includes(
+                searchText.toLowerCase()
+            )
+
+            ||
+
+            book.category
+            .toLowerCase()
+            .includes(
+                searchText.toLowerCase()
+            )
+
+        );
+
+    });
+
+
+
+    /* NO RESULTS */
+
+    if(filteredBooks.length === 0){
+
+        noBooks.style.display = "block";
+
+        return;
+
+    }
+
+
+    noBooks.style.display = "none";
+
+
+
+    /* CREATE CARDS */
+
+    filteredBooks.forEach(function(book){
+
+
+        const card =
+        document.createElement("div");
+
+
+        card.className =
+        "book-card";
+
+
+        card.innerHTML = `
+
+            <div class="book-cover">
+
+                <h3>
+                    ${book.title}
+                </h3>
+
+            </div>
+
+
+            <div class="book-info">
+
+                <h3>
+                    ${book.title}
+                </h3>
+
+
+                <div class="category">
+                    ${book.category}
+                </div>
+
+            </div>
+
+
+            <a
+
+                href="${book.link}"
+
+                target="_blank"
+
+                rel="noopener noreferrer"
+
+                class="open-btn">
+
+                Open Book ↗
+
+            </a>
+
+        `;
+
+
+        bookGrid.appendChild(card);
+
+    });
+
+}
+
+
+
+/* SEARCH */
+
+search.addEventListener(
+    "input",
+    function(){
+
+        showBooks(this.value);
+
+    }
+);
+
+
+
+/* LOAD */
+
+showBooks();
+
+
+</script>
+
+
+</body>
+</html>
